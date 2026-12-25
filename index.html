@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102f3e"><meta name="color-scheme" content="light">
+<title>扣件巡檢交接簿｜頭下長度與外觀</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--ink:#122f3e;--dark:#102f3e;--teal:#006e62;--line:#d3dfdf;--gray:#506772;--soft:#f2f6f6;--light:#e4f5ed;--brown:#8b4b08;--amber:#fff1d6;--red:#b23a24;--rose:#ffede6;--blue:#d8e9ff}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf2f2;font:16px/1.55 "Microsoft JhengHei","Noto Sans CJK TC","PingFang TC",sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+header{background:var(--dark);color:white;border-bottom:3px solid #65d9b8}
+header>div,main,footer{margin:auto;width:min(1160px,94%)}
+header>div,.row,.sp,.logo,.tabs,.nav,.tag,.metric{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sp,header>div{justify-content:space-between}header>div{min-height:71px;padding:10px 0}h1,h2,h3,p{margin:0}h1{font-size:22px;letter-spacing:.04em}h2{font-size:19px}h3{font-size:16px}.logo svg{width:38px;height:38px}
+button,input,select,textarea{font:inherit;color:inherit;max-width:100%;min-width:0;border:1px solid #b8cccd;border-radius:9px;background:#fff;padding:8px 11px}
+button{cursor:pointer;font-weight:700;font-size:15px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button:disabled{cursor:default;opacity:.5}button:hover:not(:disabled){border-color:var(--teal);box-shadow:0 2px 6px #153a3b18}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #de922d;outline-offset:2px}
+button.main,button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+button.main:hover:not(:disabled){background:#055a52}.subtle{color:var(--teal);border-color:#b1d3cc;background:#eff9f5}
+header button{color:#eaf6f8;background:transparent;border-color:#597580}header button:hover:not(:disabled){background:#265467}
+small,.small,footer{color:var(--gray);font-size:14px}.nav{margin:17px 0}.nav button{padding:10px 17px;font-size:16px;gap:9px}
+.nav button b{padding:0 8px;border-radius:5px;background:#e5efef;color:var(--teal);font-size:14px}
+.nav button[aria-pressed=true] b{background:#fff2;color:#fff}.nav .small{margin-left:auto}
+.grid{display:grid;grid-template-columns:minmax(350px, .89fr) minmax(0, 1.38fr);gap:18px;align-items:start}
+.box{background:white;border:1px solid var(--line);border-radius:17px;box-shadow:0 4px 14px #17374106;min-width:0;overflow:hidden}
+.pad{padding:20px 23px}.over{font-size:13px;color:var(--teal);font-weight:700;letter-spacing:.12em}.pills{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 16px}.pills button{font-size:16px;flex-direction:column;gap:2px;background:#f7f9f9;border-color:#d7e2e4;padding:7px 3px;line-height:1.35}.pills button span{font-size:13px;font-weight:500}.pills button[aria-pressed=true]{background:#e1f6ee;color:#075c50;border-color:#008376;box-shadow:inset 0 0 0 1px #008376}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pair>*{min-width:0}
+label{display:block;font-size:14px;font-weight:700;min-width:0}input,select,textarea{font-size:16px;font-weight:500;display:block;width:100%;line-height:1.45}input,select{height:43px;margin-top:5px}input[aria-invalid=true]{border-color:#ca4024;background:#fff6f2}
+label i{font-weight:500;color:var(--gray);font-style:normal;font-size:13px}.unit{position:relative}.unit span{pointer-events:none;position:absolute;right:12px;top:10px;color:var(--gray);font-weight:500}.unit input{padding-right:43px}
+.gap{margin-top:12px}.top{margin-top:18px}.stepper{display:grid;grid-template-columns:48px 1fr 48px;gap:8px;margin-top:5px}.stepper input{margin:0;text-align:center;font-size:23px;font-weight:700;letter-spacing:.025em;height:49px}.stepper button{background:#eaf4f2;font-size:24px;color:var(--teal);line-height:1}.stepper .unit span{top:14px}
+#line{border-top:1px solid #dee7e8;padding-top:12px;margin:16px 0 11px}#judge{min-height:47px;width:100%;font-size:17px}.reset{padding:3px 9px;font-size:14px;min-height:34px}
+#alert{margin-top:10px;color:#97371e;background:#fff2e9;border-radius:6px;font-size:14px;padding:9px}
+.blueprint{color:white;background-color:#102f3e;background-image:linear-gradient(#c5ece908 1px,transparent 1px),linear-gradient(90deg,#c5ece908 1px,transparent 1px);background-size:21px 21px;padding:13px 20px 6px}
+.blueprint .small{color:#d1e2eb;font-size:13px}.blueprint svg{display:block;max-width:100%;width:100%;height:auto;margin:0 auto}.blueprint strong{letter-spacing:.08em;color:#a2ead8;font-size:14px}
+#result.pad{padding-top:16px}#status{font-size:26px;letter-spacing:.01em;color:var(--teal);line-height:1.4}
+#result[data-state=bad] #status,#result[data-state=invalid] #status{color:var(--red)}
+#result[data-state=idle] #status{color:#516872}#reason{font-weight:600;text-align:right}
+.tag{border-radius:6px;font-size:14px;line-height:1.5;padding:4px 9px;font-weight:700;background:var(--soft);width:fit-content}
+.good{background:var(--light);color:var(--teal)}.bad{background:var(--rose);color:var(--red)}.wait{background:var(--amber);color:var(--brown)}
+#scale{padding:15px 0 26px;margin:10px 0 14px}
+.track{height:11px;background:linear-gradient(90deg,#e2e8ea 0% 25%,#7bcfb8 25% 75%,#e2e8ea 75%);position:relative;border-radius:5px;margin:0 8px}
+.track b{position:absolute;top:14px;transform:translateX(-50%);font-size:13px;color:var(--gray);white-space:nowrap}
+.track b:before{position:absolute;content:"";width:2px;background:#397168;top:-19px;height:16px;left:50%}
+#needle{position:absolute;top:-7px;height:24px;width:5px;border:1px solid white;transform:translateX(-50%);background:var(--teal);box-shadow:0 0 0 1px #0d313d48;border-radius:3px}
+#needle:after{content:"";position:absolute;top:-6px;left:-4px;width:11px;height:11px;border-radius:6px;background:inherit}
+[data-state=bad] #needle{background:#cc4526}
+#visual{padding:12px 14px;background:#f3f6f6;border-radius:10px}#nextAction{font-size:15px;margin-top:6px}#visual .row{gap:7px}
+#memo,#allText{font-size:14px;line-height:1.65;background:#f8faf9;border:1px solid #d3e2df;resize:none;overflow:hidden;white-space:pre-wrap}
+#memo{margin-top:9px;min-height:94px}#copy{min-height:32px;font-size:14px;padding:4px 11px}.action{border-top:1px solid #dce6e7;padding-top:12px}.empty{background:#f5f7f7;margin:16px 0;padding:17px;border-radius:9px}
+.notice{font-size:14px;color:var(--teal);font-weight:700}.notice:empty{display:none}#memoNote{margin-top:5px}
+.booktop{display:grid;grid-template-columns:1.18fr 1fr;gap:14px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.metric{background:var(--soft);display:block;padding:10px 13px;border-radius:9px;line-height:1.45}.metric b{display:block;font-size:26px}.metric span{font-size:14px}.metric:nth-child(2){background:#e1f6ed;color:#016457}.metric:nth-child(3){background:#fff0e7;color:#983b26}
+ul,ol{margin:7px 0 0;padding-left:1.3em}li+li{margin-top:6px} #tasklist{margin-top:9px;font-size:15px}#tasklist p+p{margin-top:2px}#tasklist b{margin-right:7px;color:#ffdfa0}#todo{background:#113543;color:#fff}#todo h3{color:#a6f0d8}
+#groupList{display:grid;gap:15px;margin-top:14px}.group h3{font-size:17px;padding:13px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.group h3 small{margin-left:auto;font-weight:500}.group table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px}td,th{text-align:left;padding:10px 8px;border-top:1px solid #dde6e7}th{background:#f1f5f5;color:#405c64;font-size:14px}td:first-child,th:first-child{padding-left:18px}td:last-child,th:last-child{padding-right:12px}.group button,.mini{font-size:14px;min-height:32px;padding:4px 8px}
+.group td small{display:block;font-size:13px}.group .tag{font-size:14px;padding:4px 6px}.group .id{color:#006d61;background:#edf9f5;border-color:#c8e1dc}
+#filters{margin-top:18px}#filters button{font-size:14px}.toRight{margin-left:auto}
+dialog{color:var(--ink);border:none;border-radius:16px;width:min(95vw,650px);max-height:90vh;padding:22px;box-shadow:0 16px 74px #14313e45}dialog::backdrop{background:#09243199}#allText{resize:vertical;overflow:auto;min-height:310px}dialog p{margin-top:12px}footer{padding:16px 0 24px;font-size:13px}
+[hidden]{display:none!important}mark{color:#693e0c;background:#ffedc3;padding:2px 4px;border-radius:4px}
+@media(max-width:940px){.grid{grid-template-columns:minmax(316px, .92fr) minmax(0,1.12fr);gap:12px}.pad{padding:16px}.nav .small{display:none}.booktop{grid-template-columns:1fr 1fr}.group td,.group th{font-size:14px;padding:8px 5px}}
+@media(max-width:790px){.grid,.booktop{grid-template-columns:1fr}.pad{padding:17px}.nav{margin:12px 0}.nav button{flex:1;min-width:115px;padding:9px 10px}.pills{margin:12px 0}.logo svg{height:31px;width:31px}h1{font-size:20px}header>div{min-height:60px}.blueprint{padding:12px 10px 6px}.group h3{padding:11px 13px;gap:7px}
+.group table,.group tbody{display:block}.group thead{display:none}.group tr{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;border-top:1px solid #dde6e7;padding:12px 15px}.group td{border:none;display:block;padding:0;font-size:15px}.group td:before{display:block;content:attr(data-name);font-size:13px;color:var(--gray);margin-bottom:4px}.group td:nth-child(3){grid-column:span 2}.group td:nth-child(3) small{display:inline;margin-left:6px}.group td:last-child{align-self:end}.group td:last-child:empty{display:none}.group td:first-child,.group td:last-child{padding:0}.metric{padding:9px}.metric b{font-size:22px}.metric span{font-size:13px}.group td .tag{display:inline-flex}
+#status{font-size:23px}#reason{text-align:left}#result .sp{gap:6px}.track b{font-size:12px}.stepper input{font-size:21px}.booktop{gap:10px}.pair{gap:10px}}
+@media(max-width:440px){.logo{gap:6px}h1{font-size:18px}header button{font-size:13px;min-height:34px;padding:6px 8px}.pad{padding:14px}body{font-size:15px}.pills button{font-size:15px}.pills button span{font-size:12px}.nav button{font-size:15px}.stepper input{padding-left:7px;padding-right:29px}.unit span{font-size:13px;right:8px}.blueprint .small{font-size:12px}input,select{padding:7px}#add{width:100%}#filters .row{gap:5px}#filters button{padding:7px 9px}.tag{font-size:13px}.pair.when{grid-template-columns:1fr}.pair.when input{appearance:none;min-height:43px}label i{font-size:12px}#memo{font-size:14px}}
+@media(max-width:350px){.logo svg{display:none}h1{font-size:17px}.stepper{grid-template-columns:40px 1fr 40px}.pills button span{font-size:11px}.metric{padding:6px}.pair{gap:7px}.group td:nth-child(3) small{margin-left:0;display:block}.pills{gap:5px}.pad{padding:12px}}
+#jump{display:none}.stepper .unit input{padding-left:38px}.stepper .unit span{top:13px}
+@media(max-width:790px){#jump{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:9px;background:#f1f6f6;padding:7px 10px;font-size:14px}#jump button{flex:none}.stepper .unit input{padding-left:18px}}
+@media(max-width:440px){.track b{font-size:11.5px}.stepper .unit input{padding-left:6px;padding-right:28px}}
+</style></head>
+<body>
+<header><div><div class="logo"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M21 2 38 12V30L21 40 4 30V12Z" fill="#82e4c8"/><path d="m21 9 10 6v12l-10 6-10-6V15Z" fill="#102f3e"/><path d="m16 21 4 4 7-9" fill="none" stroke="#a8f8de" stroke-width="3"/></svg><h1>扣件巡檢交接簿</h1></div><button id="help">操作說明</button></div></header>
+<main>
+<nav class="nav" aria-label="切換工作區"><button id="singleTab" aria-pressed="true">單筆巡檢</button><button id="bookTab" aria-pressed="false">交接簿 <b id="n">6</b></button><span class="small">課堂模擬資料　／　僅在本機運算</span></nav>
+<section id="single" class="grid" aria-label="單筆巡檢">
+<form id="form" class="pad box" novalidate autocomplete="off">
+<div class="sp"><h2>巡檢資料</h2><button class="reset" id="reset" type="button">重設</button></div>
+<div class="pills" aria-label="載入範例"><button data-id="R01" type="button">R01<span>20.04 mm</span></button><button data-id="R02" type="button">R02<span>20.10 mm</span></button><button data-id="R03" type="button">R03<span>20.14 mm</span></button></div>
+<div class="pair"><label>規格下限<div class="unit"><input id="low" required inputmode="decimal"><span>mm</span></div></label><label>規格上限<div class="unit"><input id="high" required inputmode="decimal"><span>mm</span></div></label></div>
+<div class="sp gap"><label for="value">頭下長度量測值</label><span class="small">每次微調 0.001 mm</span></div>
+<div class="stepper"><button id="minus" type="button" aria-label="減少 0.001 mm">−</button><div class="unit"><input id="value" inputmode="decimal" required placeholder="輸入量測值"><span>mm</span></div><button id="plus" type="button" aria-label="增加 0.001 mm">＋</button></div>
+<div id="jump" class="gap"><strong id="mini"></strong><button type="button" id="focusResult" class="mini">看結果 ↓</button></div><div class="pair gap"><label>AOI 警示<select id="aoi"><option>未提供</option><option>警示</option><option>未警示</option></select></label><label>人工外觀<select id="review"><option>未提供</option><option>待複判</option><option>已複判</option><option>頭緣未見缺角</option></select></label></div>
+<div id="line" class="sp"><h3>交接分類</h3><span class="small">缺漏欄位保留「未提供」</span></div>
+<div class="pair when"><label>生產日期<input id="date" type="date" min="0001-01-01" max="9999-12-31"></label><label>生產時間<input id="time" type="time"></label></div>
+<label class="gap">產品型號 <i>英數、連字號或底線，最多 16 字</i><input id="model" placeholder="未提供" spellcheck="false"></label>
+<p id="alert" role="alert" hidden></p>
+<button id="judge" class="main top">判定尺寸</button>
+</form>
+<div class="box" id="out">
+<div class="blueprint"><div class="sp"><strong id="code">R02</strong><span class="small">頭下長度　／　示意圖，非等比例</span></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 166" fill="none" role="img" aria-labelledby="boltValue">
+  <defs>
+    <linearGradient id="boltShank" x2="0" y2="1">
+      <stop stop-color="#f4fbff"/>
+      <stop offset=".03" stop-color="#8c9da9"/>
+      <stop offset=".09" stop-color="#afbec8"/>
+      <stop offset=".23" stop-color="#eff7fb"/>
+      <stop offset=".29" stop-color="#fff"/>
+      <stop offset=".35" stop-color="#eef4f7"/>
+      <stop offset=".53" stop-color="#b4c2cd"/>
+      <stop offset=".71" stop-color="#8999a7"/>
+      <stop offset=".87" stop-color="#596f7f"/>
+      <stop offset=".93" stop-color="#708695"/>
+      <stop offset=".99" stop-color="#b1cad8"/>
+      <stop offset="1" stop-color="#638191"/>
+    </linearGradient>
+    <linearGradient id="boltSeat" x2="1" y2="0">
+      <stop stop-color="#102837" stop-opacity=".70"/>
+      <stop offset=".15" stop-color="#314858" stop-opacity=".32"/>
+      <stop offset=".35" stop-color="#688295" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#a5b9c7" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="boltChamfer" x2="0" y2="1">
+      <stop stop-color="#728694"/>
+      <stop offset=".15" stop-color="#f7fbff"/>
+      <stop offset=".26" stop-color="#abbfce"/>
+      <stop offset=".44" stop-color="#758996"/>
+      <stop offset=".62" stop-color="#9eb1bf"/>
+      <stop offset=".78" stop-color="#516876"/>
+      <stop offset=".9" stop-color="#8096a3"/>
+      <stop offset="1" stop-color="#c8d7e2"/>
+    </linearGradient>
+    <linearGradient id="boltTop" x2=".15" y2="1">
+      <stop stop-color="#a2b5c4"/>
+      <stop offset=".4" stop-color="#cbd9e3"/>
+      <stop offset="1" stop-color="#fcfeff"/>
+    </linearGradient>
+    <linearGradient id="boltFace" x2=".12" y2="1">
+      <stop stop-color="#c6d3dc"/>
+      <stop offset=".32" stop-color="#b7c7d2"/>
+      <stop offset=".84" stop-color="#879baa"/>
+      <stop offset="1" stop-color="#7b93a3"/>
+    </linearGradient>
+    <linearGradient id="boltBase" x2=".06" y2="1">
+      <stop stop-color="#647c8c"/>
+      <stop offset=".16" stop-color="#4a6476"/>
+      <stop offset=".86" stop-color="#728895"/>
+      <stop offset="1" stop-color="#91a9ba"/>
+    </linearGradient>
+    <linearGradient id="boltFlankLight" x1="0" y1="0" x2=".95" y2="-.155">
+      <stop stop-color="#455b69"/>
+      <stop offset=".2" stop-color="#8296a4"/>
+      <stop offset=".57" stop-color="#cad9e0"/>
+      <stop offset=".78" stop-color="#fff"/>
+      <stop offset="1" stop-color="#e3eef5"/>
+    </linearGradient>
+    <linearGradient id="boltFlankDark" x1="0" y1="0" x2=".95" y2="-.155">
+      <stop stop-color="#a9bec9"/>
+      <stop offset=".25" stop-color="#8297a6"/>
+      <stop offset=".65" stop-color="#516b7b"/>
+      <stop offset="1" stop-color="#283d4e"/>
+    </linearGradient>
+    <linearGradient id="boltThreadTone" x2="0" y2="1">
+      <stop stop-color="#182e41" stop-opacity=".34"/>
+      <stop offset=".07" stop-color="#436073" stop-opacity=".15"/>
+      <stop offset=".21" stop-color="#f3fcff" stop-opacity=".24"/>
+      <stop offset=".28" stop-color="#fff" stop-opacity=".42"/>
+      <stop offset=".35" stop-color="#effbff" stop-opacity=".20"/>
+      <stop offset=".48" stop-color="#dff3ff" stop-opacity=".02"/>
+      <stop offset=".82" stop-color="#0c2a40" stop-opacity=".48"/>
+      <stop offset=".91" stop-color="#0b2938" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#b5d7e9" stop-opacity=".13"/>
+    </linearGradient>
+    <g id="boltTooth" stroke-linejoin="round">
+      <path d="M0 43.4 Q.85 43.4 1.3 42.65 L6.05 34.65 Q6.4 34 7 34 H9 Q9.6 34 9.95 34.65 L14.7 42.65 Q15.15 43.4 16 43.4 C20 55 20 77 24 88.6 Q23.15 88.6 22.7 89.35 L17.95 97.35 Q17.6 98 17 98 H15 Q14.4 98 14.05 97.35 L9.3 89.35 Q8.85 88.6 8 88.6 C4 77 4 55 0 43.4Z" fill="url(#boltFlankDark)" stroke="#435d6d" stroke-width=".7"/>
+      <path d="M0 43.4 Q.85 43.4 1.3 42.65 L6.05 34.65 Q6.4 34 7 34 C12 48 10 83 15 98 Q14.4 98 14.05 97.35 L9.3 89.35 Q8.85 88.6 8 88.6 C4 77 4 55 0 43.4Z" fill="url(#boltFlankLight)"/>
+      <path d="M7 34 H9 C14 48 12 83 17 98 H15 C10 83 12 48 7 34Z" fill="url(#boltShank)" stroke="#c1d4df" stroke-width=".45"/>
+      <path d="M7 34 H9 M6.8 34.4 C11.4 48 10 81 14.4 96.8" stroke="#f3fbff" stroke-width=".85"/>
+      <path d="M9.5 34.6 C14.5 48 12.4 82.5 17.4 97.3" stroke="#486070" stroke-width=".65"/>
+      <path d="M0 43.4 C4 55 4 77 8 88.6" stroke="#263f4f" stroke-width="1.2"/>
+      <path d="M.5 43.3 Q1 43.1 1.3 42.65 L6.05 34.65 Q6.4 34 7 34" stroke="#d9eaf4" stroke-width=".75"/>
+      <path d="M9.3 89.35 L14.05 97.35 Q14.4 98 15 98 H17" stroke="#a3bdcf" stroke-width=".9"/>
+    </g>
+    <g id="boltFiveTurns">
+      <use href="#boltTooth"/>
+      <use href="#boltTooth" x="16"/>
+      <use href="#boltTooth" x="32"/>
+      <use href="#boltTooth" x="48"/>
+      <use href="#boltTooth" x="64"/>
+    </g>
+    <clipPath id="boltEnd"><path d="M230 31 H586 L602 47 V85 L586 101 H230Z"/></clipPath>
+    <mask id="boltThreadLight" maskUnits="userSpaceOnUse" x="237" y="32" width="368" height="69" style="mask-type:alpha">
+      <use href="#boltThread"/>
+    </mask>
+  </defs>
+  <path d="M12 66H38 M602 66H628" stroke="#acd6e7" stroke-width="1.15" stroke-dasharray="12 3 2 3"/>
+  <path d="M142 28 Q142 34 149 34 H239 L245 43.4 H598.4 L602 47 V85 L598.4 88.6 H253 L247 98 H149 Q142 98 142 104Z" fill="url(#boltShank)" stroke="#a1b6c3" stroke-width=".75"/>
+  <path d="M142 28 Q142 34 149 34 H183 V98 H149 Q142 98 142 104Z" fill="url(#boltSeat)"/>
+  <path d="M149 34.45 H239 M149 97.55 H247" stroke="#dae7ef" stroke-width=".85"/>
+  <path d="M142 28 Q142 34 149 34 M149 98 Q142 98 142 104" stroke="#576f7e" stroke-width="1.1"/>
+  <g clip-path="url(#boltEnd)">
+    <g id="boltThread">
+      <use href="#boltFiveTurns" x="245"/>
+      <use href="#boltFiveTurns" x="325"/>
+      <use href="#boltFiveTurns" x="405"/>
+      <use href="#boltFiveTurns" x="485"/>
+      <use href="#boltTooth" x="565"/>
+      <use href="#boltTooth" x="581"/>
+      <use href="#boltTooth" x="597"/>
+    </g>
+    <path d="M237 34H603V98H237Z" fill="url(#boltThreadTone)" mask="url(#boltThreadLight)"/>
+    <path d="M589 34 L602 47 V85 L592.6 94.4 C596 82 596 49 589 34Z" fill="url(#boltChamfer)" opacity=".69"/>
+  </g>
+  <path d="M589.5 34.5 L602 47 V85 L592.6 94.4" stroke="#afc4d2" stroke-width=".95" stroke-linejoin="round"/>
+  <path d="M133 14 H139 L142 17 V115 L139 118 H133Z" fill="url(#boltShank)" stroke="#c7d7e1" stroke-width=".9"/>
+  <path d="M139 14 V118" stroke="#526879" opacity=".65"/>
+  <path d="M142 17 V115" stroke="#edfbff" stroke-width="1.15"/>
+  <g stroke-linejoin="round">
+    <path d="M38 20 L56 9 H131 L135 13 V119 L131 123 H56 L38 112Z" fill="url(#boltChamfer)" stroke="#b5cad8" stroke-width="1.05"/>
+    <path d="M56 9 H131 L135 13 V37 H56 Q37 21 56 9Z" fill="url(#boltTop)"/>
+    <path d="M56 37 H135 V95 H56 Q32 66 56 37Z" fill="url(#boltFace)"/>
+    <path d="M56 95 H135 V119 L131 123 H56 Q37 111 56 95Z" fill="url(#boltBase)"/>
+    <path d="M131 9 L135 13 V119 L131 123Z" fill="#254152" opacity=".26"/>
+    <path d="M56 9 Q37 21 56 37 Q32 66 56 95 Q37 111 56 123" stroke="#526b7e" stroke-width="1.05"/>
+    <path d="M57 10 Q39 21 57 36 M57 38 Q34 66 57 94" stroke="#f5fbff" stroke-width=".95" opacity=".73"/>
+    <path d="M56 9.5 H131 M56 36.5 H135 M56 94.5 H135" stroke="#effaff" stroke-width="1"/>
+    <path d="M56 37.7 H135 M56 95.7 H135" stroke="#486173" stroke-width=".85"/>
+    <path d="M56 122.5 H131" stroke="#c4dce8" stroke-width=".9"/>
+    <path d="M39 20 V112 M130.5 10 V122" stroke="#d3e5ed" stroke-width=".9" opacity=".56"/>
+    <path d="M135 13 V119" stroke="#314d5e" stroke-width="1.4"/>
+  </g>
+  <path d="M38 66 H602" stroke="#142f40" stroke-opacity=".76" stroke-width="1.1" stroke-dasharray="18 4 3 4"/>
+  <g stroke="#81efcb">
+    <path d="M142 121 V156 M602 90 V156" stroke-width="1.25"/>
+    <path d="M142 145 H316 M428 145 H602" stroke-width="1.5"/>
+  </g>
+  <path fill="#81efcb" d="M142 145 l13 -3.7 v7.4Z M602 145 l-13 -3.7 v7.4Z"/>
+  <text id="boltValue" x="372" y="151.5" text-anchor="middle" fill="#81efcb" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="700" style="font-variant-numeric:tabular-nums">20.10 mm</text>
+</svg></div>
+<div class="pad" id="result" aria-live="polite">
+<div class="sp"><h2 id="status"></h2><p id="reason"></p></div>
+<div id="scale"><div class="track"><b id="lMark" style="left:25%"></b><b id="hMark" style="left:75%"></b><span id="needle"></span></div></div>
+<div id="visual" class="top"><div class="row"><span id="aoiTag" class="tag"></span><span id="reviewTag" class="tag"></span></div><p id="nextAction"></p></div>
+<div class="sp top"><h3>交接摘要</h3><button type="button" class="subtle" id="copy">複製摘要</button></div>
+<textarea rows="3" aria-label="交接摘要" readonly id="memo"></textarea>
+<p id="memoNote" class="notice" role="status"></p>
+<div class="action sp gap"><span class="small" id="addHint"></span><button class="main" id="add">加入交接簿</button></div>
+</div></div>
+</section>
+<section id="book" hidden>
+<div class="booktop">
+<div class="box pad"><div class="sp"><h2>交接總覽</h2><button class="subtle" id="share">查看及複製交接單</button></div><div class="metrics"><div class="metric"><span>全部紀錄</span><b id="total"></b></div><div class="metric"><span>尺寸符合</span><b id="okCount"></b></div><div class="metric"><span>尺寸不符</span><b id="ngCount"></b></div></div></div>
+<div class="box pad" id="todo"><div class="sp"><h3>交班前要確認的事</h3><span id="taskCount"></span></div><div id="tasklist"></div></div></div>
+<div class="sp" id="filters"><div class="row"><button id="allFilter" aria-pressed="true">全部紀錄</button><button id="todoFilter" aria-pressed="false">只看待辦</button></div><span class="small" id="shown"></span></div>
+<p class="notice gap" id="bookNote" role="status"></p>
+<div id="groupList"></div>
+</section>
+</main>
+<footer>僅供練習，尺寸與外觀分開判讀。新增紀錄只留在本分頁，重新整理後還原六筆範例。</footer>
+<dialog id="how"><div class="sp"><h2>第一次使用，先試這三步</h2><button data-close>關閉</button></div>
+<ol class="top"><li>打開 R02。20.10 mm 正好是上限，尺寸符合，人工外觀仍需複判。AOI 是自動光學檢測，警示與人工紀錄要分開看。</li>
+<li>按量測值旁的「＋」。增加 0.001 mm 後立即重新判定，尺寸也需要覆核。手動輸入時請按「判定尺寸」。</li>
+<li>按「加入交接簿」，查看日期、型號及時間的排列。按「只看待辦」，或點編號回到單筆畫面。修改既有紀錄會建立新的一筆。</li></ol>
+<p>頭下長度從螺絲頭下的承靠面量到桿端。規格圖中綠色區段含兩端。數字限 0～9999.999 mm，最多三位小數。規格上下限相同或超出圖示範圍時只看文字。</p>
+<p>時間、型號或日期沒填就顯示「未提供」，並提醒補登。未提供外觀紀錄不代表檢查通過。已複判仍要回查人工紀錄。</p></dialog>
+<dialog id="sheet"><div class="sp"><h2>交接單</h2><button data-close>關閉</button></div><p class="small">依目前篩選內容產生。所有數值以 mm 表示。</p><textarea id="allText" class="gap" aria-label="交接單全文" readonly></textarea><div class="row gap"><button class="main" id="copyAll">複製交接單</button><span class="notice" role="status" id="copyNote"></span></div></dialog>
+<script>
+// 微米轉成毫米，保留兩位小數，必要時顯示第三位。
+function mm(n) {
+  const digits = String(Math.abs(n)).padStart(4, '0');
+  const whole = digits.slice(0, -3);
+  const fraction = digits.slice(-3).replace(/0$/, '');
+  return (n < 0 ? '-' : '') + whole + '.' + fraction;
+}
+
+function evaluateLength(low, high, value) {
+  const inputs = [
+    { field: 'low', label: '規格下限', raw: low },
+    { field: 'high', label: '規格上限', raw: high },
+    { field: 'value', label: '量測值', raw: value }
+  ];
+  const numbers = [];
+  for (const { field, label, raw } of inputs) {
+    const text = typeof raw === 'string' ? raw.trim() : '';
+    if (!text) return { error: '請輸入' + label + '。', field };
+    if (!/^[0-9]{1,4}(\.[0-9]{1,3})?$/.test(text)) {
+      return { error: label + '須為 0 至 9999.999 的半形數字，整數最多 4 位，小數最多 3 位。', field };
+    }
+
+    // 小數補滿三位，直接換算成整數微米。
+    const [whole, fraction = ''] = text.split('.');
+    numbers.push(Number(whole) * 1000 + Number(fraction.padEnd(3, '0')));
+  }
+
+  const [lo, hi, x] = numbers;
+  if (lo > hi) return { error: '規格上限不可小於下限。', field: 'high' };
+
+  const below = x < lo;
+  const above = x > hi;
+  const ok = !below && !above;
+  let message;
+  if (below) {
+    message = '低於下限 ' + mm(lo - x) + ' mm';
+  } else if (above) {
+    message = '高於上限 ' + mm(x - hi) + ' mm';
+  } else if (lo === hi) {
+    message = '上下限相同，量測值符合規格';
+  } else if (x === lo) {
+    message = '剛好等於下限';
+  } else if (x === hi) {
+    message = '剛好等於上限';
+  } else {
+    message = '距下限 ' + mm(x - lo) + ' mm，距上限 ' + mm(hi - x) + ' mm';
+  }
+  return { lo, hi, x, below, above, ok, message };
+}
+const q=id=>document.getElementById(id);
+const txt=(id,value)=>q(id).textContent=value;
+const fields=['low','high','value','aoi','review','date','time','model'];
+const rows=[
+ ['R01','2026-09-29','23:55','A01','20.04','警示','頭緣未見缺角'],
+ ['R02','2026-09-30','00:05','A01','20.10','警示','待複判'],
+ ['R03','2026-09-29','23:55','A02','20.14','未警示','未提供'],
+ ['R04','2026-09-29','22:10','A01','19.90','未警示','未提供'],
+ ['R05','2026-09-30','00:10','','20.01','未警示','未提供'],
+ ['R06','2026-09-29','','A02','20.06','未警示','未提供']
+];
+const records=rows.map(([id,date,time,model,value,aoi,review])=>({id,date,time,model,value,aoi,review,low:'19.90',high:'20.10',r:evaluateLength('19.90','20.10',value)}));
+let current=null, source='', serial=1, onlyTasks=false;
+const buttons=[...document.querySelectorAll('.pills button')];
+const press=(el,yes)=>el.setAttribute('aria-pressed',String(yes));
+const dateOf=d=>d.date.replaceAll('-','/')||'未提供';
+const groupOf=d=>dateOf(d)+'｜'+(d.model||'未提供');
+const spec=d=>mm(d.r.lo)+'～'+mm(d.r.hi);
+const state=d=>d.r.ok?'符合規格':d.r.above?'高於上限':'低於下限';
+const prefix=d=>d.id||'自訂';
+function tasks(d){
+ const actions=[];
+ if(d.review==='待複判')actions.push('複判外觀');
+ if(!d.r.ok)actions.push('覆核尺寸');
+ if(!d.date)actions.push('補登日期');
+ if(!d.model)actions.push('補登型號');
+ if(!d.time)actions.push('補登時間');
+ return actions;
+}
+function actionText(d){
+ let list=tasks(d);
+ if(!list.length)return d.review==='已複判'?'已複判，請對照人工紀錄。':d.review==='未提供'?'人工外觀未提供，不能推定結果。':'保留 AOI 與人工外觀紀錄。';
+ return list.join('、')+'。'+(d.review==='待複判'?'請保留編號與原始影像。':'');
+}
+function note(d){
+ return [prefix(d)+'｜'+dateOf(d)+' '+(d.time||'未提供')+'｜型號 '+(d.model||'未提供'),
+ '頭下長度 '+mm(d.r.x)+' mm｜規格 '+spec(d)+' mm',
+ '尺寸'+(d.r.ok?'符合規格':'不符合規格')+'｜'+d.r.message,
+ 'AOI '+d.aoi+'｜人工外觀 '+d.review,
+ '交接提醒　'+actionText(d)].join('\n');
+}
+function fit(){
+ if(q('single').hidden)return;
+ const el=q('memo');el.style.height='auto';el.style.height=(el.scrollHeight+4)+'px';
+}
+function clearResult(){
+ current=null;source='';buttons.forEach(b=>press(b,false));
+ fields.forEach(k=>q(k).removeAttribute('aria-invalid'));
+ q('alert').hidden=true;q('scale').hidden=true;q('visual').hidden=true;
+ q('copy').disabled=true;q('add').disabled=true;q('memo').value='';
+ q('memo').placeholder='請先按「判定尺寸」，再複製本筆資料。';
+ q('result').dataset.state='idle';txt('mini','待判定');txt('status','待判定');txt('reason','');
+ txt('code','自訂巡檢');txt('boltValue','— mm');txt('memoNote','');txt('addHint','完成判定後就能加入交接簿。');txt('add','加入交接簿');fit();
+}
+function error(field,message){
+ clearResult();q('result').dataset.state='invalid';
+ txt('mini','無法判定');txt('status','無法判定');txt('reason',message);txt('alert',message);q('alert').hidden=false;
+ q(field).setAttribute('aria-invalid','true');q(field).focus();
+}
+function draw(d){
+ const r=d.r;
+ current=d;source=d.id;
+ q('alert').hidden=true;fields.forEach(k=>q(k).removeAttribute('aria-invalid'));
+ buttons.forEach(b=>press(b,b.dataset.id===d.id));
+ txt('code',prefix(d)+'　／　'+(d.model||'型號未提供'));
+ txt('boltValue',mm(r.x)+' mm');
+ txt('status',r.ok?'尺寸符合規格':state(d));txt('reason',r.message);txt('mini',r.ok?'尺寸符合規格'+(d.review==='待複判'?'・外觀待複判':''):r.message);
+ q('result').dataset.state=r.ok?'ok':'bad';
+ // 綠色規格區間位於刻度的 25% 至 75%。
+ const pos=r.lo===r.hi?null:25+50*(r.x-r.lo)/(r.hi-r.lo);
+ q('scale').hidden=pos===null||pos<0||pos>100;
+ if(!q('scale').hidden){
+  txt('lMark','下限 '+mm(r.lo));txt('hMark','上限 '+mm(r.hi));q('needle').style.left=pos+'%';
+ }
+ q('visual').hidden=false;
+ txt('aoiTag','AOI '+d.aoi);txt('reviewTag','人工外觀｜'+d.review);
+ q('aoiTag').className='tag '+(d.aoi==='警示'?'wait':'');
+ q('reviewTag').className='tag '+(d.review==='待複判'?'wait':'');
+ txt('nextAction',actionText(d));q('memo').value=note(d);q('copy').disabled=false;
+ txt('memoNote','');txt('addHint',d.id?'本筆已收錄，修改後可另存新紀錄。':'僅保留於本次操作。');
+ txt('add',d.id?'查看交接簿':'加入交接簿');q('add').disabled=false;fit();
+}
+function measure(){
+ const d={id:source};fields.forEach(k=>d[k]=q(k).value.trim());
+ const r=evaluateLength(d.low,d.high,d.value);
+ if(r.error)return error(r.field,r.error);
+ if(!q('date').validity.valid)return error('date','請填入完整日期，或將日期留白。');
+ if(!q('time').validity.valid)return error('time','請填入完整時間，或將時間留白。');
+ if(d.model==='未提供')d.model='';
+ if(d.model&&!/^[A-Za-z0-9_-]{1,16}$/.test(d.model))return error('model','型號限 16 字以內的英數字、連字號或底線。');
+ d.r=r;draw(d);
+}
+function adjust(delta){
+ const r=evaluateLength(q('low').value,q('high').value,q('value').value);
+ if(r.error)return error(r.field,r.error);
+ const x=r.x+delta;
+ if(x<0||x>9999999){txt('alert','已到輸入範圍的邊界，原量測值保留。');q('alert').hidden=false;return}
+ q('value').value=mm(x);clearResult();measure();
+}
+function loadRow(d){
+ fields.forEach(k=>q(k).value=d[k]);draw(d);
+}
+function go(book){
+ q('single').hidden=book;q('book').hidden=!book;
+ press(q('singleTab'),!book);press(q('bookTab'),book);
+ if(book)renderBook();else fit();window.scrollTo(0,0);
+}
+buttons.forEach(b=>b.onclick=()=>loadRow(records.find(d=>d.id===b.dataset.id)));
+q('focusResult').onclick=()=>q('out').scrollIntoView();
+q('singleTab').onclick=()=>go(false);
+q('bookTab').onclick=()=>{txt('bookNote','');go(true)};
+q('reset').onclick=()=>{
+ fields.forEach(k=>q(k).value='');q('low').value='19.90';q('high').value='20.10';
+ q('aoi').value=q('review').value='未提供';clearResult();q('value').focus();
+};
+q('minus').onclick=()=>adjust(-1);q('plus').onclick=()=>adjust(1);
+fields.forEach(k=>q(k).addEventListener('input',clearResult));
+q('form').onsubmit=ev=>{ev.preventDefault();measure();if(current&&window.innerWidth<=790)q('out').scrollIntoView()};
+q('add').onclick=()=>{
+ if(!current)return;
+ if(!current.id){
+  const d={...current,id:'N'+String(serial++).padStart(2,'0')};
+  records.push(d);draw(d);txt('bookNote','已加入 '+d.id+'，可點選編號回看。');
+ }else txt('bookNote','');
+ onlyTasks=false;go(true);
+};
+// 沒填的欄位排在同一組最後。
+function sortRows(a,b){
+ for(const key of ['date','model','time','id']){
+  if(a[key]===b[key])continue;
+  if(!a[key])return 1;
+  if(!b[key])return -1;
+  return a[key]<b[key]?-1:1;
+ }
+ return 0;
+}
+const shownRows=()=>records.filter(d=>!onlyTasks||tasks(d).length).sort(sortRows);
+function groups(list){
+ const result=new Map();
+ for(const d of list){const key=groupOf(d);if(!result.has(key))result.set(key,[]);result.get(key).push(d)}
+ return result;
+}
+function make(tag,parent,text='',cls=''){
+ const el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el;
+}
+const labels=['時間','編號','頭下長度／規格 (mm)','尺寸判定','AOI','人工外觀','操作'];
+function renderBook(){
+ const list=shownRows(),byGroup=groups(list),ok=records.filter(d=>d.r.ok).length;
+ txt('n',records.length);txt('total',records.length+' 件');txt('okCount',ok+' 件');txt('ngCount',records.length-ok+' 件');
+ press(q('allFilter'),!onlyTasks);press(q('todoFilter'),onlyTasks);
+ txt('shown','顯示 '+byGroup.size+' 組・'+list.length+' 件　／　點編號查看單筆');
+ const taskbox=q('tasklist');taskbox.replaceChildren();let count=0;
+ for(const name of ['複判外觀','覆核尺寸','補登型號','補登時間','補登日期']){
+  const ids=records.filter(d=>tasks(d).includes(name)).map(d=>d.id);
+  if(ids.length){const p=make('p',taskbox);make('b',p,name);make('span',p,ids.join('、'));count+=ids.length}
+ }
+ txt('taskCount',count+' 項待辦');
+ const dest=q('groupList');dest.replaceChildren();
+ for(const [key,items] of byGroup){
+  const block=make('section',dest,'','group box'),h=make('h3',block);
+  make('span',h,dateOf(items[0]));make('span',h,'型號 '+(items[0].model||'未提供'),'tag '+(items[0].model?'good':'wait'));make('small',h,items.length+' 件');
+  const table=make('table',block);table.setAttribute('aria-label',key);
+  const head=make('tr',make('thead',table));
+  labels.forEach((name,i)=>{const th=make('th',head,name);th.scope='col';th.style.width=[12,10,23,15,11,17,12][i]+'%'});
+  const tbody=make('tbody',table);
+  for(const d of items){
+   const tr=make('tr',tbody);
+   const cells=labels.map(name=>{const td=make('td',tr);td.dataset.name=name;return td});
+   make(d.time?'span':'mark',cells[0],d.time||'未提供');
+   const detail=make('button',cells[1],d.id,'id');detail.onclick=()=>{go(false);loadRow(d)};
+   make('strong',cells[2],mm(d.r.x));make('small',cells[2],spec(d));
+   make('span',cells[3],state(d),'tag '+(d.r.ok?'good':'bad'));
+   cells[4].textContent=d.aoi;make('span',cells[5],d.review,d.review==='待複判'?'tag wait':'');
+   if(d.id.startsWith('N')){
+    const del=make('button',cells[6],'移除');del.setAttribute('aria-label','移除 '+d.id);
+    del.onclick=()=>{if(!confirm('確定移除 '+d.id+'？'))return;records.splice(records.indexOf(d),1);if(source===d.id)clearResult();txt('bookNote','已移除 '+d.id+'。');renderBook()};
+   }else make('small',cells[6],'範例');
+  }
+ }
+}
+function sheetText(){
+ const list=shownRows(),ok=list.filter(d=>d.r.ok).length;
+ const parts=['扣件巡檢交接單｜'+(onlyTasks?'只看待辦':'全部紀錄'),'共 '+list.length+' 件，尺寸符合 '+ok+' 件，不符合 '+(list.length-ok)+' 件。'];
+ for(const [key,items] of groups(list)){
+  parts.push('',key,'時間｜編號｜頭下長度 (mm)｜規格 (mm)｜尺寸判定｜AOI｜人工外觀');
+  for(const d of items)parts.push([d.time||'未提供',d.id,mm(d.r.x),spec(d),state(d),d.aoi,d.review].join('｜'));
+ }
+ parts.push('','待辦');
+ for(const d of list)for(const a of tasks(d)){
+  const why=a==='覆核尺寸'?d.r.message:a==='複判外觀'?'人工外觀待複判':a.slice(2)+'未提供';
+  parts.push([a,d.id,why].join('｜'));
+ }
+ return parts.join('\n');
+}
+q('allFilter').onclick=()=>{onlyTasks=false;renderBook()};
+q('todoFilter').onclick=()=>{onlyTasks=true;renderBook()};
+q('share').onclick=()=>{txt('copyNote','');q('allText').value=sheetText();q('sheet').showModal();q('allText').scrollTop=0};
+q('help').onclick=()=>q('how').showModal();
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+async function copy(id,noteId){
+ const el=q(id),v=el.value;if(!v)return;
+ try{await navigator.clipboard.writeText(v);if(el.value===v)txt(noteId,'已複製。')}
+ catch{if(el.value!==v)return;el.focus();el.select();txt(noteId,'已選取文字，請按 Ctrl+C 或長按複製。')}
+}
+q('copy').onclick=()=>copy('memo','memoNote');
+q('copyAll').onclick=()=>copy('allText','copyNote');
+window.addEventListener('resize',fit);
+document.fonts.ready.then(fit);
+loadRow(records[1]);
+</script></body></html>
