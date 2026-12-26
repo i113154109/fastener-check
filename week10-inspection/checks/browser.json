@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "chromium": "131.0.6778.0",
+  "slides": 12,
+  "viewports": [
+    "1360x900",
+    "1280x800",
+    "1024x768",
+    "980x640",
+    "820x700",
+    "768x1024",
+    "390x844",
+    "320x700"
+  ],
+  "layouts": 96,
+  "horizontal_overflow": [],
+  "wiki_links": 28,
+  "highlighted_sources": 27,
+  "navigation": "方向鍵、PageUp、PageDown、Home、End、前後頁、頁碼與回首頁",
+  "quiz": "未選、漏選、答對、多選、重試清空",
+  "search": "R04、查無結果、清除",
+  "report": "三種分組、11 筆量測、6 項錯誤測試、8 種寬度與回查 D08-05",
+  "page_errors": 0
+}

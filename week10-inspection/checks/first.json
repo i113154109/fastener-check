@@ -1,0 +1,44 @@
+{
+  "keys": [
+    "sample"
+  ],
+  "rows": 11,
+  "groups": 7,
+  "conflictCount": 2,
+  "conflicts": {
+    "R02": [
+      {
+        "part": "D04-04",
+        "context": "原始",
+        "length": "20.10",
+        "unit": "mm"
+      },
+      {
+        "part": "D08-02",
+        "context": "複量",
+        "length": "20.11",
+        "unit": "mm"
+      },
+      {
+        "part": "D08-03",
+        "context": "原始",
+        "length": "20.10",
+        "unit": "mm"
+      }
+    ],
+    "R04": [
+      {
+        "part": "D04-04",
+        "context": "原始",
+        "length": "19.90",
+        "unit": "mm"
+      },
+      {
+        "part": "D08-05",
+        "context": "原始",
+        "length": "20.10",
+        "unit": null
+      }
+    ]
+  }
+}

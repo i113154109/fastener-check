@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>小扣帶你交班｜教學簡報</title>
+<style>
+:root{--navy:#102f40;--teal:#006c60;--mint:#95e5c9;--paper:#f8f6ee;--orange:#ffb15c;--rust:#974600;--slate:#496270;--line:#c8d7d3;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--navy);background:#e9eeeb;font:16px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;overflow-wrap:anywhere}
+a,button,input{font:inherit;color:inherit}button,a{touch-action:manipulation}a{text-underline-offset:.22em;text-decoration-thickness:1px}button{cursor:pointer;border:0;background:transparent;padding:0}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #df7623;outline-offset:4px}svg{display:block;max-width:100%;height:auto}h1,h2,h3,p,ol,dl,dt,dd{margin:0}h1,h2,h3{line-height:1.28;text-wrap:balance}button:disabled{cursor:default;opacity:.45}
+.wrap{width:min(95vw,1680px,calc((100vh - 143px)*1.77778));margin:auto}header,nav,.brand,.links,.toolbar,.pager,.source,footer,.crumb,.slideNum{display:flex;align-items:center}
+header,nav,.toolbar,footer{justify-content:space-between}header{height:64px;gap:18px}.brand{gap:10px;font-size:19px;letter-spacing:.06em;font-weight:800}.brand svg{width:31px}.links{gap:22px;font-size:15px}.links a{font-weight:650;text-decoration:none}.links a:hover{text-decoration:underline;color:var(--teal)}.links button{display:inline-flex;align-items:center;gap:7px}.links svg{width:16px}.links button:hover{color:var(--teal)}
+#stage{position:relative;isolation:isolate;aspect-ratio:16/9;container-type:inline-size;border-radius:15px;box-shadow:0 16px 38px #102f4013,0 1px 4px #0e3e3924;background:var(--paper);--fg:var(--navy);--sub:var(--slate);--accent:var(--teal);--line:#c2d3cc;--fade:#e3efe7;--warn:var(--rust);color:var(--fg)}
+#stage.dark{background:var(--navy);--fg:#fffcf2;--sub:#d5e7e9;--accent:var(--mint);--line:#466374;--fade:#1a4350;--warn:var(--orange)}
+#stage:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background-image:radial-gradient(circle at 1px 1px, var(--line) .9px, transparent 1px);background-size:1.5cqw 1.5cqw;mask-image:linear-gradient(120deg,transparent 70%,black);opacity:.52}
+#stage:after{content:"";position:absolute;width:7.2cqw;height:.46cqw;top:0;left:4cqw;background:linear-gradient(to right,var(--accent) 74%,transparent 74% 77%,var(--orange) 77%)}.slide{height:100%;padding:2.25cqw 4cqw 2cqw;display:grid;grid-template-rows:auto 1fr auto auto;gap:1.35cqw;align-content:center}
+.crumb{gap:1.1cqw;font-size:1.18cqw;letter-spacing:.16em;color:var(--accent);font-weight:750;line-height:1.4}.crumb:after{content:"";height:1px;background:var(--line);flex:1}.crumb span{font:700 1.23cqw var(--mono);color:var(--accent);letter-spacing:.08em;order:2}.intro h1{font-size:3.45cqw;letter-spacing:.017em;margin:1.23cqw 0 .67cqw;text-wrap:pretty}.intro>p{font-size:1.89cqw;line-height:1.53;color:var(--sub);font-weight:500}
+.content{display:grid;align-items:center;align-content:stretch;min-height:0;position:relative}.content h2{font-size:2.24cqw;letter-spacing:.01em;line-height:1.34;font-weight:750}.content p,.quizBox{font-size:1.7cqw;line-height:1.6}.content p{color:var(--sub);margin-top:.72cqw}strong{font-weight:750;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}h2 strong{color:inherit}
+.note{display:flex;gap:1.15cqw;align-items:center;border-radius:.6cqw;padding:1.02cqw 1.35cqw;background:var(--fade);font-size:1.6cqw;line-height:1.47;font-weight:600}.note svg{width:1.92cqw;color:var(--accent);flex:none}
+footer{gap:.78cqw;font-size:1.18cqw;color:var(--sub)}footer b{font-size:1.13cqw;letter-spacing:.05em;white-space:nowrap}.source{flex:1;flex-wrap:wrap;gap:.5cqw .76cqw}.source a{padding:.23cqw .76cqw .29cqw;border:1px solid var(--line);border-radius:.48cqw;display:inline-flex;align-items:center;gap:.48cqw;font-size:1.16cqw;text-decoration:none;white-space:nowrap;font-weight:500}.source a:hover{background:var(--fade);border-color:var(--accent)}.source em{font:700 1.13cqw var(--mono);color:var(--accent)}.source a span{max-width:none}.source svg{width:.88cqw;color:var(--accent)}.slideNum{font:700 1.22cqw var(--mono);color:var(--sub);gap:.66cqw;white-space:nowrap}.slideNum i{width:4.65cqw;height:.32cqw;border-radius:.6cqw;background:var(--line);position:relative}.slideNum i:before{content:"";position:absolute;inset:0 auto 0 0;width:var(--width);background:var(--accent);border-radius:inherit}
+nav{height:79px;gap:12px}.turn{border-radius:9px;border:1px solid #bacbc9;padding:9px 17px;background:#fffdf8;font-size:15px;font-weight:650;display:flex;gap:7px;align-items:center;justify-content:center}.turn svg{width:19px}.turn:not(:disabled):hover{border-color:var(--teal)}#next,#check{background:var(--teal);color:white;border-color:var(--teal)}#next:hover,#check:hover{background:#075548}.pager{gap:4px}.pager a{font:650 15px/2.4 var(--mono);color:var(--slate);min-width:36px;text-align:center;text-decoration:none;border-radius:8px}.pager a:hover{background:#d0e4db}.pager a[aria-current]{background:var(--navy);color:white}
+.num{display:inline-block;color:var(--accent);font:700 1.62cqw/1.2 var(--mono);letter-spacing:.02em}.columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}.columns>article{padding:0 2.3cqw;position:relative;display:flex;flex-direction:column;justify-content:flex-start}.columns>article:first-child{padding-left:0}.columns>article:last-child{padding-right:0}.columns>article+article{border-left:1px solid var(--line)}.columns .num{margin-bottom:.78cqw}.columns p{color:var(--fg)}.columns .ill{width:100%;height:8.7cqw;margin:.5cqw 0 1.35cqw}.ill{color:var(--accent)}.ill .ink{stroke:var(--fg)}.ill .warm{stroke:var(--warn)}.ill .fill{fill:var(--fade)}.ill .solid{fill:var(--accent);stroke:none}
+.cover:before{mask-image:linear-gradient(105deg,transparent 38%,#000 80%)!important}.cover .content{grid-template-rows:1fr auto;gap:.9cqw}.hero{display:grid;grid-template-columns:47fr 53fr;align-items:center;gap:1cqw}.hero h1{font-size:5.25cqw;letter-spacing:.022em;line-height:1.29}.hero h1 strong{color:var(--accent)}.hero p{font-size:1.9cqw;margin-top:1.2cqw}.hero svg{width:100%}.cover .columns{grid-template-columns:53fr 47fr;border-top:1px solid var(--line);padding:.95cqw 0 .1cqw}.cover .columns h2{font-size:1.76cqw;color:var(--accent)}.cover .columns p{font-size:1.52cqw;text-wrap:balance;line-height:1.46;margin-top:.37cqw}.cover .columns article:first-child{padding-right:2.5cqw}
+.scale .content{grid-template-rows:auto auto;gap:.7cqw;align-content:center}.ruler{width:100%;height:11cqw;overflow:visible}.scale .columns h2,.versions .columns h2{font-size:2.07cqw}.scale .columns article:nth-child(3) strong{color:var(--warn)}.scale .columns p,.versions .columns p{font-size:1.62cqw}.scale .columns .num{display:none}
+.split .columns,.missing .columns,.compare .columns,.order .columns{grid-template-columns:1fr 1fr}.split .columns,.missing .columns{gap:2cqw;grid-template-columns:1fr 1fr}.split .columns>article,.missing .columns>article{padding:1.6cqw 2cqw 2cqw;border:1px solid var(--line);border-radius:1.2cqw;background:#fffef9}.split .columns>article .ill,.missing .columns>article .ill{height:8cqw;max-width:21cqw;margin:0 auto 1cqw}.split .columns>article:nth-child(2){color:#f7f6ee;background:var(--navy);--fg:#fffef7;--accent:var(--mint);--warn:var(--orange);--fade:#28505b}.missing .columns>article{border-top:.48cqw solid var(--accent);border-radius:.45cqw}.missing .columns>article:last-child{border-top-color:#dc8b38}.split .columns h2,.missing .columns h2{font-size:2.18cqw}
+.compare .columns>article{padding:0 4.3cqw;justify-content:center}.compare .columns>article:first-child{padding-left:1.6cqw}.compare .columns>article:last-child{padding-right:1.6cqw;--accent:var(--orange)}.compare .columns h2{font-size:2.13cqw}.compare .metric{color:var(--accent);font-weight:700;display:flex;align-items:baseline;line-height:1.3;font-size:5.68cqw;margin:.25cqw 0 .42cqw;font-family:var(--mono);letter-spacing:-.04em}.divider{display:inline-block;width:0;color:transparent;font-size:1px}.metric span{font-size:2.5cqw;letter-spacing:0;margin-left:.65cqw}.compare .columns:after{content:"";width:2.6cqw;height:2.6cqw;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:var(--navy) url("data:image/svg+xml,%3Csvg%20viewBox='0%200%2032%2032'%20xmlns='http://www.w3.org/2000/svg'%3E%3Cpath%20d='M6,16H26%20M18,8L26,16%2018,24'%20stroke='%2395e5c9'%20stroke-width='2'%20fill='none'/%3E%3C/svg%3E") no-repeat center/85%;border:1px solid var(--line)}.compare .columns{position:relative}
+.list{display:grid;align-content:center}.list article{display:grid;grid-template-columns:4.3cqw 27cqw 1fr;align-items:center;gap:1.4cqw;border-top:1px solid var(--line);padding:1.4cqw .5cqw}.list article:last-child{border-bottom:1px solid var(--line)}.list article h2{font-size:1.95cqw}.list p{margin:0;color:var(--fg)}.list .num{font-size:2cqw}.list .ill{width:4cqw;height:4cqw}
+.order .columns{gap:3cqw}.order .columns>article{border:0;padding:0}.order .columns article+article{border:0}.order .ill{height:11.1cqw}.order .columns h2{border-top:1px solid var(--line);padding-top:1.22cqw}
+.quiz .content{grid-template-columns:33fr 64fr;gap:2.6cqw;align-items:center}.quiz .desc article+article{margin-top:1.45cqw;padding-top:1.45cqw;border-top:1px solid var(--line)}.quiz .desc h2{font-size:1.82cqw;color:var(--accent)}.quiz .desc p{font-size:1.59cqw;line-height:1.45;margin-top:.37cqw;color:var(--fg)}.quizBox{font-size:1.53cqw;padding:1.32cqw 1.55cqw;border:1px solid var(--line);border-radius:1.1cqw;background:#fffefb}.choices{display:grid;grid-template-columns:1fr 1fr;gap:.72cqw}.choices.long{grid-template-columns:1fr}.choices label{display:flex;align-items:flex-start;gap:.67cqw;padding:.65cqw .75cqw;border:1px solid var(--line);line-height:1.4;border-radius:.54cqw;cursor:pointer}.choices label:has(input:checked){border-color:var(--accent);background:var(--fade)}.choices label:hover{border-color:var(--teal)}.choices input{width:1.4cqw;height:1.4cqw;flex:none;accent-color:var(--teal);margin:.36cqw 0 0}.quizBtns{display:flex;gap:.8cqw;align-items:center;margin-top:1.02cqw}.quizBtns button{font-size:1.45cqw;padding:.54cqw 1.25cqw;border-radius:.5cqw}.quizBtns small{margin-left:auto;font-size:1.31cqw;color:var(--slate)}#result{font-size:1.45cqw;color:var(--rust);margin-top:.95cqw;line-height:1.5;border-left:.26cqw solid currentColor;padding-left:.75cqw}#result:empty{display:none}#result.pass{color:var(--teal)}
+.takeaways .columns .ill{height:8.5cqw}.takeaways .columns h2{color:var(--accent)}.handover .list article{padding-top:1.15cqw;padding-bottom:1.15cqw}.sample .list article{padding:1.35cqw 1.1cqw}.sample .list article:nth-child(2){background:var(--fade)}
+.versions .columns{gap:1.4cqw}.versions .columns>article{border:1px solid var(--line);padding:1.82cqw 1.6cqw;border-radius:.8cqw;background:#fffef9}.versions .columns>article:last-child{background:var(--fade);border-color:#91c7b4}.versions .num{font-size:3.55cqw;letter-spacing:-.05em;padding-bottom:1cqw;margin-bottom:1.24cqw;border-bottom:1px solid var(--line)}
+#shell:fullscreen{background:#10202b;padding:0;width:100%;display:grid;place-items:center}#shell:fullscreen .wrap{width:min(100vw,calc((100vh - 65px)*1.77777))}#shell:fullscreen header{display:none}#shell:fullscreen nav{height:64px;padding:0 12px}#shell:fullscreen nav a{color:#f7f8ef}#shell:fullscreen nav a[aria-current],#shell:fullscreen nav a:hover{color:var(--navy);background:var(--mint)}
+@media (max-width:970px),(max-height:625px){.wrap{width:96vw}header{height:57px}nav{height:66px}.pager{gap:2px}.pager a{min-width:30px;font-size:13px}.turn{font-size:14px;padding:8px 13px}}
+@media(max-width:800px),(max-height:510px){
+body{font-size:16px}.wrap{width:100%;padding:0 12px}header{height:auto;min-height:59px;padding:9px 2px;gap:9px;flex-wrap:wrap}.brand{font-size:16px;gap:6px;letter-spacing:.02em}.brand svg{width:25px}.links{gap:14px;font-size:14px}.links button{display:none}#stage{aspect-ratio:auto;min-height:0;border-radius:10px;box-shadow:0 3px 8px #102f4012}#stage:after{width:70px;height:4px;left:18px}#stage:before{background-size:17px 17px}.slide{height:auto;padding:20px 18px;gap:20px;display:flex;flex-direction:column}.crumb,.crumb span{font-size:12px}.crumb{gap:9px;letter-spacing:.08em}.intro h1,.hero h1{font-size:clamp(25px,5.8vw,34px);line-height:1.35;margin:16px 0 9px}.hero h1{margin:0 0 10px}.intro>p,.hero p{font-size:17px;line-height:1.6}.content,.cover .content,.scale .content,.quiz .content{display:flex;flex-direction:column;align-items:stretch;gap:20px}.hero{display:flex;flex-direction:column;gap:10px}.hero svg{max-width:410px;margin:auto}.columns,.cover .columns,.split .columns,.missing .columns,.compare .columns,.order .columns,.versions .columns{display:flex;flex-direction:column;gap:16px}.columns>article,.columns>article:first-child,.columns>article:last-child,.compare .columns>article:first-child,.compare .columns>article:last-child,.cover .columns article:first-child{padding:0;border:none}.columns>article+article{border-left:0;border-top:1px solid var(--line)!important;padding-top:15px!important}.columns .num,.list .num{font-size:17px;margin:0 0 6px}.content h2,.cover .columns h2,.split .columns h2,.missing .columns h2,.compare .columns h2,.quiz .desc h2,.list article h2,.scale .columns h2,.versions .columns h2{font-size:20px;line-height:1.35}.content p,.cover .columns p,.quiz .desc p,.scale .columns p,.versions .columns p{font-size:16.5px;line-height:1.55;margin-top:6px}.columns .ill,.split .columns>article .ill,.missing .columns>article .ill,.takeaways .columns .ill{width:100%;max-width:230px;height:92px;margin:0 auto 10px}.cover .columns{padding-top:14px}.compare .metric{font-size:43px;margin:5px 0}.metric span{font-size:22px;margin-left:6px}.compare .columns:after{display:none}.split .columns>article,.missing .columns>article,.versions .columns>article{padding:15px!important;border:1px solid var(--line)!important;border-radius:10px}.scale .ruler{height:auto;min-height:65px}.ruler text{font-size:46px}.ruler text tspan{font-size:27px}.list article,.handover .list article,.sample .list article{grid-template-columns:35px 1fr;gap:3px 10px;padding:16px 4px}.list p{grid-column:2}.list .ill{width:34px;height:34px}.quiz .desc article+article{margin-top:13px;padding-top:13px}.quizBox{font-size:16px;padding:12px;border-radius:10px}.choices{gap:7px;grid-template-columns:1fr}.choices label{gap:9px;padding:8px;border-radius:5px}.choices input{width:17px;height:17px;margin:3px 0 0}.quizBtns{gap:6px;margin-top:12px;flex-wrap:wrap}.quizBtns button{font-size:15px;padding:8px 13px;border-radius:6px}.quizBtns small{font-size:13px}#result{font-size:16px;margin-top:12px;border-width:3px;padding-left:9px}.note{font-size:15.5px;padding:12px;gap:9px;border-radius:8px;align-items:flex-start}.note svg{width:20px;margin-top:2px}footer{flex-wrap:wrap;gap:10px}footer b,.slideNum{font-size:13px}.slideNum{gap:6px}.slideNum i{height:4px;width:46px}.source{flex-basis:100%;order:2;gap:6px}.source a,.source em{font-size:13px}.source a span{max-width:none;white-space:normal}.source a{padding:5px 8px;border-radius:6px;gap:6px}.source svg{width:11px;flex-shrink:0}nav{height:auto;padding:12px 0 max(18px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:10px}.pager{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.pager a{border-radius:6px;font-size:14px;background:#f9faf7}.turn{padding:10px;font-size:15px}.order .columns h2{border:none}.versions .num{border:0;padding:0}
+}
+@media(max-width:380px){.links{gap:9px;font-size:13px}.brand{font-size:15px}.brand svg{width:21px}.slide{padding:17px 14px}}
+@media print{body{background:white}header,nav{display:none}.wrap{width:100%}#stage{box-shadow:none}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div id="shell"><div class="wrap">
+<header><div class="brand"><svg width="31" height="34" viewBox="0 0 40 44" aria-hidden="true"><path fill="#006c60" d="M20 1 38 11v22L20 43 2 33V11Z"/><path fill="#102f40" d="M2 11 20 22 38 11V33L20 43 2 33Z"/><circle cx="20" cy="22" r="10" fill="#95e5c9"/><circle cx="20" cy="22" r="6" fill="#102f40"/><path d="m28 5 9 5" stroke="#e78a2d" stroke-width="4"/></svg>小扣帶你交班</div><div class="links"><a href="index.html">回 Wiki</a><a href="report.html">流程與實測</a><button id="expand" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 7V1H7M13 1H19V7M19 13V19H13M7 19H1V13"/></svg><span>全螢幕</span></button></div></header>
+<main id="stage" aria-live="polite" aria-label="教學簡報"></main>
+<nav aria-label="簡報導覽"><button id="prev" type="button" class="turn" aria-label="上一頁" title="上一頁（←）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 12H2L10 4M2 12L10 20"/></svg>上一頁</button><div id="pager" class="pager"></div><button type="button" id="next" class="turn" title="下一頁（→）"><span>下一頁</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12H22L14 4M22 12L14 20"/></svg></button></nav>
+</div></div>
+<noscript>請開啟 JavaScript 以瀏覽教學簡報。</noscript>
+<script>
+'use strict';
+const slides=[{"kind": "cover", "title": "小扣帶你交班", "lead": "從一筆巡檢紀錄，寫出不漏項的交接單。", "blocks": [["交班前的一句話", "「R02 的尺寸符合規格。」只有這句，下一班知道還要做什麼嗎？"], ["你會學到", "看懂尺寸與外觀、找出缺漏，最後自己寫一筆交接紀錄。"]], "note": "課堂模擬資料，僅供練習。實際產品不能憑這份教材決定放行。", "refs": [{"id": "K01", "title": "R02 與 R07，差在哪裡？", "url": "index.html#K01"}, {"id": "C04", "title": "交接單要讓人接得下去", "url": "index.html#C04"}]}, {"kind": "fields", "title": "接班時，先找出三件事", "lead": "看到「符合規格」先別急著結束。把這筆紀錄分開看。", "blocks": [["哪一件？", "找生產日期、型號、時間和樣本編號，確認談的是同一筆。"], ["看到了什麼？", "讀頭下長度和單位，再分別看自動光學檢測（AOI）與人工外觀。"], ["還要做什麼？", "逐一確認尺寸是否要覆核、外觀是否要複判、日期、時間或型號是否要補登。"]], "note": "下一班應該能從交接文字找回原紀錄，並看出每一項待辦的依據。", "refs": [{"id": "C04", "title": "交接單要讓人接得下去", "url": "index.html#C04"}, {"id": "C02", "title": "機器警示和人工判讀", "url": "index.html#C02"}]}, {"kind": "scale", "title": "剛好等於上限，算符合嗎？", "lead": "先確認量測單位是 mm。本練習的頭下長度範圍包含兩端。", "blocks": [["19.90 mm", "剛好等於下限，尺寸符合規格。"], ["20.10 mm", "剛好等於上限，尺寸也符合規格。"], ["20.14 mm", "比上限多 0.04 mm，記錄差值並通知值班品檢員覆核尺寸。"]], "note": "用量測值減去上限，就能算出多了多少。保留原始精度，別先四捨五入。", "refs": [{"id": "C01", "title": "頭下長度怎麼看？", "url": "index.html#C01"}, {"id": "K02", "title": "R03 沒有警示，仍要覆核", "url": "index.html#K02"}]}, {"kind": "split", "title": "機器警示，人工怎麼說？", "lead": "AOI 與人工判讀各有自己的欄位。兩筆紀錄剛好能看出差別。", "blocks": [["R01　AOI 警示", "人工寫「頭緣未見缺角」。照錄兩欄，不要把機器警示改寫成已確認的瑕疵。"], ["R03　AOI 未警示", "人工外觀未提供。這一件的頭下長度仍高於上限，尺寸要另外覆核。"]], "note": "人工外觀寫「待複判」，才列複判外觀。要留下原始影像和樣本編號。", "refs": [{"id": "C02", "title": "機器警示和人工判讀", "url": "index.html#C02"}, {"id": "K02", "title": "R03 沒有警示，仍要覆核", "url": "index.html#K02"}]}, {"kind": "missing", "title": "哪兩種情況要先停下來？", "lead": "判斷尺寸前，先確認量測值和規格能不能直接比較。", "blocks": [["缺量測單位", "第八週 R04 只有 20.10，沒寫單位。先問紀錄人員，不能直接補上 mm。"], ["規格版次互相矛盾", "同一件號出現兩種規格，列出兩個版次和差異欄位，請規格負責人確認。"]], "note": "先暫停尺寸判定，留下待確認的問題。其他已知欄位照原紀錄保留。", "refs": [{"id": "C03", "title": "有資料缺漏，還能判斷嗎？", "url": "index.html#C03"}, {"id": "K03", "title": "兩筆 R04，能共用答案嗎？", "url": "index.html#K03"}]}, {"kind": "compare", "title": "多了 0.01 mm，待辦多一項", "lead": "拿第四週 R02 原測和第九週 R07 比一比。兩件的 AOI 都有警示，人工都寫「待複判」。", "blocks": [["R02｜20.10 mm", "剛好等於上限。尺寸符合，仍要保留影像與樣本編號，請人複判外觀。"], ["R07｜20.11 mm", "高於上限 0.01 mm。除了複判外觀，還要通知值班品檢員覆核尺寸。"]], "note": "一件可以有兩項待辦。先把兩欄各自看完，再把要做的事合起來。", "refs": [{"id": "K01", "title": "R02 與 R07，差在哪裡？", "url": "index.html#K01"}, {"id": "C02", "title": "機器警示和人工判讀", "url": "index.html#C02"}]}, {"kind": "versions", "title": "編號一樣，答案一定一樣嗎？", "lead": "先問資料來自哪一週，再確認是原始量測、複量，還是另外出的對照題。", "blocks": [["第四週 R04", "量到 19.90 mm，等於下限，尺寸符合本練習的規格。"], ["第八週 R04", "只有 20.10，沒有單位。沿用另一筆的單位，就會太早下結論。"], ["第八週 R02", "原始量測 20.10 mm，複量練習為 20.11 mm，複量只查尺寸。"]], "note": "查詢時把「來源、編號、情境」一起說清楚，就能找到對應的判斷依據。", "refs": [{"id": "K03", "title": "兩筆 R04，能共用答案嗎？", "url": "index.html#K03"}, {"id": "K01", "title": "R02 與 R07，差在哪裡？", "url": "index.html#K01"}]}, {"kind": "order", "title": "兩個「未提供」，要補哪一欄？", "lead": "日期由早到晚，同一天按型號分組，再依時間排列。", "blocks": [["R05　缺型號", "09/30 的 00:10 有填，型號空白。在當天最後另列「型號未提供」，請補登型號。"], ["R06　缺時間", "09/29 的 A02 組內，把它排在有時間的 R03 後面。請補登時間，不要填 00:00。"]], "note": "每組都重列欄名。時間相同時再按編號排序，讓接班的人找得到原本那一筆。", "refs": [{"id": "C04", "title": "交接單要讓人接得下去", "url": "index.html#C04"}, {"id": "K04", "title": "R05 缺型號，R06 缺時間", "url": "index.html#K04"}]}, {"kind": "sample", "title": "跟著小扣寫一筆 R03", "lead": "先找到這件螺絲，再說明判斷依據，最後把要做的事寫清楚。", "blocks": [["定位", "生產日期 2026/09/29，型號 A02，時間 23:55，樣本編號 R03。"], ["核對", "頭下長度 20.14 mm，減去上限 20.10 mm，高出 0.04 mm。"], ["交代", "AOI 未警示，人工外觀未提供。請通知值班品檢員覆核尺寸。"]], "note": "不能把「人工外觀未提供」改寫成「外觀正常」。這一筆只列覆核尺寸。", "refs": [{"id": "K02", "title": "R03 沒有警示，仍要覆核", "url": "index.html#K02"}, {"id": "C04", "title": "交接單要讓人接得下去", "url": "index.html#C04"}]}, {"kind": "quiz", "title": "換你交班，R07 要做什麼？", "lead": "請勾選所有需要交給下一班的工作，再核對答案。", "blocks": [["巡檢紀錄", "2026/09/30，A01，00:05，R07。頭下長度 20.11 mm，上限為 20.10 mm。"], ["外觀紀錄", "AOI 警示，人工外觀待複判。日期、型號與時間都已經有紀錄。"]], "note": "核對後，先自己寫下生產資料、尺寸、外觀三行，再翻頁對照。", "refs": [{"id": "K01", "title": "R02 與 R07，差在哪裡？", "url": "index.html#K01"}, {"id": "C04", "title": "交接單要讓人接得下去", "url": "index.html#C04"}, {"id": "C02", "title": "機器警示和人工判讀", "url": "index.html#C02"}], "quiz": {"options": ["覆核尺寸", "複判外觀", "補登時間", "補登型號"], "correct": [0, 1], "success": "答對了！高於上限 0.01 mm，人工外觀也待複判，兩項都要留。", "fail": "再核對一次。長度超過上限嗎？人工外觀怎麼寫？時間和型號有缺嗎？"}}, {"kind": "handover", "title": "一張可以交給下一班的紀錄", "lead": "對照你的答案，用這三行檢查資訊有沒有留完整。", "blocks": [["生產資料", "日期 2026/09/30，型號 A01，時間 00:05，樣本編號 R07。"], ["頭下長度", "20.11 mm，高於上限 0.01 mm。請通知值班品檢員覆核尺寸。"], ["AOI 與人工外觀", "AOI 警示，人工待複判。請保留原始影像和樣本編號，交由人工複判。"]], "note": "R07 共一件、兩項待辦。尺寸與外觀都已交代，仍不能自行決定放行。", "refs": [{"id": "K01", "title": "R02 與 R07，差在哪裡？", "url": "index.html#K01"}, {"id": "C04", "title": "交接單要讓人接得下去", "url": "index.html#C04"}, {"id": "C02", "title": "機器警示和人工判讀", "url": "index.html#C02"}]}, {"kind": "takeaways", "title": "交班前，再問自己三句話", "lead": "回到最初那句「尺寸符合規格」。現在你會再確認哪一欄？", "blocks": [["找得到原紀錄嗎？", "先看來源和編號，再核對日期、型號與時間。缺的欄位要註明。"], ["判斷有依據嗎？", "尺寸看單位和規格，外觀看人工紀錄。條件不足就先確認。"], ["每件事都交代了嗎？", "把覆核、複判和補登逐項檢查。哪一項還沒寫進交接單？"]], "note": "到 Wiki 搜尋 R04，試著說明兩筆資料為什麼不能直接共用同一個答案。", "refs": [{"id": "C01", "title": "頭下長度怎麼看？", "url": "index.html#C01"}, {"id": "C02", "title": "機器警示和人工判讀", "url": "index.html#C02"}, {"id": "C04", "title": "交接單要讓人接得下去", "url": "index.html#C04"}, {"id": "K03", "title": "兩筆 R04，能共用答案嗎？", "url": "index.html#K03"}]}];
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],pad=n=>String(n).padStart(2,'0');
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+const fmt=v=>esc(v).replace(/(?:\d+\.\d+(?:～\d+\.\d+)?(?:\s*mm)?|[RDCK]\d{2}(?:-\d{2})?)/g,m=>'<strong>'+m+'</strong>').replaceAll('\n','<br>');
+const external='<svg viewBox="0 0 15 15" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M2 13L13 2M3 2H13V12"/></svg>';
+const bulb='<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18c0-4-4-4-4-9a8 8 0 1 1 16 0c0 5-4 5-4 9Zm1 3h6m-4 3h2m-1-6v-6m-3-3 3 3 3-3"/></svg>';
+const rep=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+function bolt(){
+return `<svg viewBox="0 0 600 330" aria-hidden="true">
+<defs>
+<pattern id="paperGrid" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#7eb9bd" stroke-width="1" fill="none" opacity=".24"/></pattern>
+<linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#558699"/><stop offset=".19" stop-color="#d7f0e6"/><stop offset=".38" stop-color="#7eafba"/><stop offset=".6" stop-color="#295265"/><stop offset=".86" stop-color="#1b3b4d"/><stop offset="1" stop-color="#4b7183"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#99d7d6"/><stop offset=".19" stop-color="#ecfcf3"/><stop offset=".6" stop-color="#548592"/><stop offset=".8" stop-color="#2e5c72"/><stop offset="1" stop-color="#89b9c0"/></linearGradient>
+</defs>
+<rect width="600" height="330" fill="url(#paperGrid)" rx="14"/>
+<g fill="none" stroke="#8ce4ca" stroke-width="1.7">
+<path d="M19 50V19H50M550 19H581V50M19 281V311H50M550 311H581V281"/>
+<path d="M163 58V180M163 227V270M544 58V183M544 209V270" stroke-dasharray="5 4"/>
+<path d="M167 82H540"/><path d="M164 82l16-5v10ZM543 82l-16-5v10Z" fill="#8ce4ca"/>
+</g>
+<g fill="url(#steel)" stroke="#acdbdf" stroke-width="1.6" stroke-linejoin="round">
+<path d="M155 148H528L544 162V216L528 230H155Z"/>
+<path d="M159 147H170V231H159Z"/><path d="M163 149Q181 149 184 153L182 151 166 150M163 225Q169 224 184 225L186 229H163" stroke="none" fill="#1b3b4d"/>
+<path d="M93 116H156V262H93L77 248V130Z"/><path d="M77 130L93 116 112 138V240L93 262 77 248Z" fill="#477989"/>
+<path d="M77 152L93 144H154V236H93L77 228Z" fill="#4f788a"/><path d="M77 152L93 144V236L77 228Z" fill="#254a5c"/>
+<path d="M154 117H163V261H154Z" fill="url(#edge)"/>
+${rep(17,i=>`<path transform="translate(${263+i*15} 0)" d="M0 150l5-7h7l24 84-5 8h-7Z" fill="url(#edge)" stroke="#25475a" stroke-width="1.3"/><path transform="translate(${263+i*15} 0)" d="M5 144l25 89" stroke="#b2ded5" opacity=".68"/>`)}
+</g>
+<path d="M39 189H569" stroke="#fffef1" opacity=".75" stroke-dasharray="31 6 5 6"/>
+<path d="M163 104V273M544 120V246" stroke="#ffb15c" stroke-width="3"/>
+<path d="M163 281H544" stroke="#8ce4ca" stroke-width="1.7"/>
+${rep(41,i=>`<path d="M${163+i*9.525} 281v${i%5?7:15}" stroke="#8ce4ca" stroke-width="1.5"/>`)}
+</svg>`;
+}
+function scale(s){
+const vals=s.blocks.map(b=>b[0].split(' ')[0]);
+return `<svg class="ruler" role="img" aria-label="${vals.join(' mm、')} mm" viewBox="0 0 1000 120">
+<g fill="none" stroke-linecap="round">
+<path d="M22 68H978" stroke="#c5cccd" stroke-width="7"/>
+<path d="M100 68H740" stroke="#007863" stroke-width="13"/>
+<path d="M752 68H868" stroke="#d57920" stroke-width="7" stroke-dasharray="5 9"/>
+${rep(30,i=>`<path d="M${36+32*i} 83v${(i+3)%5?9:19}" stroke="#57716e" stroke-width="2"/>`)}
+${[100,740,868].map((x,i)=>`<path d="M${x+(i===1?-36:i===2?36:0)} 38L${x} 60" stroke="${i===2?'#a6500b':'#006c60'}" stroke-width="2"/><circle cx="${x}" cy="68" r="10" fill="${i===2?'#c46212':'#006c60'}" stroke="#f8f6ee" stroke-width="3"/>`).join('')}</g>
+${[124,620,870].map((x,i)=>`<text x="${x}" y="31" text-anchor="middle" font-family="Consolas,monospace" font-size="32" font-weight="700" fill="${i===2?'#994409':'#006455'}">${vals[i]}<tspan font-size="21"> mm</tspan></text>`).join('')}
+</svg>`;
+}
+function diagram(kind,n){
+const icon={
+ tag:`<rect x="32" y="13" width="124" height="78" rx="8" class="fill"/><path class="ink" d="M32 33H156M46 23H74M85 23H96M119 23h21M48 76h55M123 76h17"/>${rep(17,i=>`<path d="M${49+i*5.6} 45v20" stroke-width="${i%3===1?4.5:i%4===1?1:2.5}"/>`)}`,
+ caliper:`<path class="fill" d="M28 34H169V52H28zM38 52V88L49 79V52M123 52V79L136 88V52ZM39 34V11L50 19V34M119 34V19L108 11V34"/><path class="ink" d="M94 30H139V59H94Z"/><path fill="#fff" d="M101 37H130V51H101Z" />${rep(7,i=>`<path d="M${55+i*5} 35v${i%2?6:10}"/>`)}<path class="warm" d="M55 73H117M62 68L55 73 62 78M110 68L117 73 110 78"/>`,
+ camera:`<path class="fill" d="M53 18H135V56H53zM78 56H110V67H78z"/><path class="ink" d="M70 18V8H118V18M53 33H135M65 43H91M105 43H123M36 90H152"/><path class="warm" d="M79 72L64 86H124L109 72M40 39V54H28M148 39V54H160" stroke-dasharray="5 5"/><circle cx="120" cy="24" r="2.5" class="solid"/>`,
+ loupe:`<path class="fill" d="M33 55Q85 0 143 55Q85 110 33 55Z"/><circle cx="87" cy="55" r="22" fill="#fff"/><circle cx="87" cy="55" r="10" class="solid"/><circle cx="106" cy="41" r="33" class="ink"/><path d="M129 65L155 91" stroke-width="11" class="ink"/><circle cx="119" cy="28" r="3" class="warm"/>`,
+ form:`<path d="M50 15H138V92H50Z" class="fill"/><path class="ink" d="M75 10H113V24H75Z"/><path d="M81 41H124M81 59H124M81 77H124"/><path class="warm" d="M60 40l4 5 7-9M60 58l4 5 7-9M60 76l4 5 7-9"/>`,
+ blank:`<rect x="28" y="12" width="132" height="78" rx="8" class="fill"/><path class="ink" d="M28 31H160M48 45H82M48 57H87M48 69H74"/><path class="warm" d="M101 45H146V73H101Z" stroke-dasharray="5 5"/><path d="M40 22H68"/>`,
+ clash:`<path d="M23 16H80V87H23ZM110 16H167V87H110Z" class="fill"/><path d="M33 32H60M33 44H65M33 58H55M120 32H150M120 44H158M120 58H145" class="ink"/><path class="warm" d="M48 72H69M120 72H139M89 40L102 61M102 40L89 61"/>`,
+ group:`<g class="fill"><rect x="15" y="12" width="70" height="34" rx="5"/><rect x="103" y="12" width="70" height="34" rx="5"/><rect x="15" y="55" width="70" height="34" rx="5"/><rect x="103" y="55" width="70" height="34" rx="5"/></g><path d="M28 24h25M28 34h42M116 24h26M116 34h42M28 67h25M28 77h42M116 67h26M116 77h42" class="ink"/>`,
+ order:`<path d="M30 23H81M30 50H101M30 77H121" stroke-width="13"/><path d="M145 12V88L132 74M145 88L158 74" class="warm" stroke-width="5"/><path d="M30 35H121M30 62H121" stroke-dasharray="3 5" class="ink" opacity=".35"/>`,
+ clock:`<circle cx="94" cy="51" r="41" class="fill"/><path d="M94 21V50L116 62" class="ink"/><path class="warm" d="M94 11V17M94 85V91M54 51H61M127 51H134" stroke-width="4"/>`
+};
+const names={fields:['tag','camera','form'],split:['camera','loupe'],missing:['blank','clash'],order:['group','order'],takeaways:['tag','caliper','form']};
+return `<svg class="ill" aria-hidden="true" viewBox="0 0 188 100" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="3.2">${icon[names[kind][n]]}</svg>`;
+}
+function stepIcon(n){
+return `<svg class="ill" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="46" height="46" rx="9" class="fill"/>${['<path d="M14 16H38M14 25H33M14 34H25"/>','<circle cx="23" cy="23" r="10"/><path d="M30 30L38 38"/>','<path d="M13 26L22 34 39 17"/>'][n]}</svg>`;
+}
+function blocks(s){
+const order=s.kind;
+return '<div class="'+(['handover','sample'].includes(order)?'list':'columns')+'">'+s.blocks.map(([t,d],i)=>{
+const metric=order==='compare'&&t.match(/^(.+)｜(\d+\.\d+) (mm)$/);
+const art=['fields','split','missing','order','takeaways'].includes(order)?diagram(order,i):order==='versions'?'<span class="num">'+pad(i+1)+'</span>':order==='handover'?stepIcon(i):order==='sample'?'<span class="num">'+pad(i+1)+'</span>':'';
+const label=metric?esc(metric[1])+'<span class="divider">｜</span><span class="metric">'+esc(metric[2])+'<span> '+esc(metric[3])+'</span></span>':fmt(t);
+return `<article>${art}<h2>${label}</h2><p>${fmt(d)}</p></article>`;
+}).join('')+'</div>'
+}
+function quizHTML(s){
+const q=s.quiz;
+return `<div class="desc">${s.blocks.map(([t,d])=>`<article><h2>${fmt(t)}</h2><p>${fmt(d)}</p></article>`).join('')}</div><form id="quiz" class="quizBox">
+<div class="choices${q.options.some(t=>t.length>17)?' long':''}">${q.options.map((opt,i)=>`<label><input type="checkbox" value="${i}"><span>${fmt(opt)}</span></label>`).join('')}</div>
+<div class="quizBtns"><button id="check" class="turn" type="submit">核對答案</button><button id="retry" class="turn" type="reset">再試一次</button><small>可複選</small></div>
+<div id="result" role="status"></div></form>`;
+}
+function bindQuiz(q){
+const form=$('#quiz'),reply=$('#result');
+form.onsubmit=e=>{
+ e.preventDefault();
+ const picks=all('#quiz input:checked').map(el=>Number(el.value));
+ const ok=picks.length===q.correct.length&&picks.every(n=>q.correct.includes(n));
+ reply.textContent=!picks.length?'請先勾選答案。':ok?q.success:q.fail;
+ reply.classList.toggle('pass',ok);adjust();
+};
+form.onreset=form.onchange=()=>{reply.textContent='';reply.className='';adjust()};
+}
+function refs(s){
+return s.refs.map(r=>`<a href="${esc(r.url)}" title="${esc(r.title)}"><em>${esc(r.id)}</em><span>${esc(r.title)}</span>${external}</a>`).join('');
+}
+let n=0;
+function go(i){if(i>=1&&i<=slides.length&&i!==n){location.hash='p'+i}}
+const stage=$('#stage');
+function show(){
+const m=/^#p([1-9]\d*)$/.exec(location.hash);
+n=m&&Number(m[1])<=slides.length?Number(m[1]):1;
+const s=slides[n-1],isCover=s.kind==='cover';
+document.title=isCover?'小扣帶你交班｜教學簡報':s.title+'｜小扣帶你交班';
+stage.className=s.kind+(['cover','compare','takeaways'].includes(s.kind)?' dark':'');
+const title=`<h1>${fmt(s.title)}</h1><p>${fmt(s.lead)}</p>`;
+stage.innerHTML=`<div class="slide"><div class="intro"><div class="crumb">扣件巡檢　／　教學簡報<span>P${pad(n)}</span></div>${isCover?'':title}</div>
+<div class="content">${isCover?'<div class="hero"><div>'+title+'</div>'+bolt()+'</div>':''}${s.kind==='scale'?scale(s):''}${s.quiz?quizHTML(s):blocks(s)}</div>
+<div class="note">${bulb}<span>${fmt(s.note)}</span></div>
+<footer><b>查閱 Wiki</b><div class="source">${refs(s)}</div><div class="slideNum">${pad(n)}<i style="--width:${n/slides.length*100}%"></i>${pad(slides.length)}</div></footer></div>`;
+if(s.quiz)bindQuiz(s.quiz);
+$('#prev').disabled=n===1;
+$('#next span').textContent=n===slides.length?'回首頁':'下一頁';
+$('#next').title=n===slides.length?'回首頁':'下一頁（→）';
+all('#pager a').forEach((a,i)=>{if(i+1===n)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+adjust();window.scrollTo({top:0,behavior:'instant'});
+}
+function adjust(){
+const frame=$('.slide');
+if(!frame)return;
+frame.style.removeProperty('zoom');
+if(matchMedia('(max-width:800px),(max-height:510px)').matches)return;
+const content=$('.content'),note=$('.note');
+for(let i=100;i>73;i-=2){
+ if(i<100)frame.style.zoom=i/100;
+ const h=note.getBoundingClientRect().top;
+ if([...content.children].every(node=>node.getBoundingClientRect().bottom<=h-3)&&frame.scrollHeight<=frame.clientHeight+2)break;
+}
+}
+$('#pager').innerHTML=slides.map((s,i)=>`<a href="#p${i+1}" aria-label="第 ${i+1} 頁，${esc(s.title)}" title="${esc(s.title)}">${pad(i+1)}</a>`).join('');
+$('#prev').onclick=()=>go(n-1);
+$('#next').onclick=()=>go(n===slides.length?1:n+1);
+window.addEventListener('hashchange',show);
+window.addEventListener('resize',adjust);
+document.addEventListener('keydown',e=>{
+ if(e.metaKey||e.altKey||e.ctrlKey||e.shiftKey)return;
+ const k=e.key;
+ if(k==='ArrowRight'||k==='PageDown'){e.preventDefault();go(n+1)}
+ if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(n-1)}
+ if(k==='Home'){e.preventDefault();go(1)}
+ if(k==='End'){e.preventDefault();go(slides.length)}
+});
+if(!document.fullscreenEnabled)$('#expand').style.display='none';
+$('#expand').onclick=async()=>{try{if(!document.fullscreenElement)await $('#shell').requestFullscreen();else await document.exitFullscreen()}catch{$('#expand').style.display='none'}};
+document.addEventListener('fullscreenchange',()=>{$('#expand span').textContent=document.fullscreenElement?'離開全螢幕':'全螢幕';adjust()});
+show();
+document.fonts.ready.then(adjust);
+</script>
+</body>
+</html>

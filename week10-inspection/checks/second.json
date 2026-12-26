@@ -1,0 +1,11 @@
+{
+  "keys": [
+    "source",
+    "sample",
+    "context"
+  ],
+  "rows": 11,
+  "groups": 11,
+  "conflictCount": 0,
+  "conflicts": {}
+}

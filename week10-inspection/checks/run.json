@@ -1,0 +1,232 @@
+{
+  "pilot": {
+    "keys": [
+      "sample"
+    ],
+    "rows": 6,
+    "groups": 6,
+    "conflictCount": 0,
+    "conflicts": {}
+  },
+  "first": {
+    "keys": [
+      "sample"
+    ],
+    "rows": 11,
+    "groups": 7,
+    "conflictCount": 2,
+    "conflicts": {
+      "R02": [
+        {
+          "part": "D04-04",
+          "context": "原始",
+          "length": "20.10",
+          "unit": "mm"
+        },
+        {
+          "part": "D08-02",
+          "context": "複量",
+          "length": "20.11",
+          "unit": "mm"
+        },
+        {
+          "part": "D08-03",
+          "context": "原始",
+          "length": "20.10",
+          "unit": "mm"
+        }
+      ],
+      "R04": [
+        {
+          "part": "D04-04",
+          "context": "原始",
+          "length": "19.90",
+          "unit": "mm"
+        },
+        {
+          "part": "D08-05",
+          "context": "原始",
+          "length": "20.10",
+          "unit": null
+        }
+      ]
+    }
+  },
+  "middle": {
+    "keys": [
+      "source",
+      "sample"
+    ],
+    "rows": 11,
+    "groups": 10,
+    "conflictCount": 1,
+    "conflicts": {
+      "D08 · R02": [
+        {
+          "part": "D08-02",
+          "context": "複量",
+          "length": "20.11",
+          "unit": "mm"
+        },
+        {
+          "part": "D08-03",
+          "context": "原始",
+          "length": "20.10",
+          "unit": "mm"
+        }
+      ]
+    }
+  },
+  "second": {
+    "keys": [
+      "source",
+      "sample",
+      "context"
+    ],
+    "rows": 11,
+    "groups": 11,
+    "conflictCount": 0,
+    "conflicts": {}
+  },
+  "records": [
+    {
+      "source": "D04",
+      "sample": "R01",
+      "context": "原始",
+      "length": "20.04",
+      "unit": "mm",
+      "part": "D04-04"
+    },
+    {
+      "source": "D04",
+      "sample": "R02",
+      "context": "原始",
+      "length": "20.10",
+      "unit": "mm",
+      "part": "D04-04"
+    },
+    {
+      "source": "D04",
+      "sample": "R03",
+      "context": "原始",
+      "length": "20.14",
+      "unit": "mm",
+      "part": "D04-04"
+    },
+    {
+      "source": "D04",
+      "sample": "R04",
+      "context": "原始",
+      "length": "19.90",
+      "unit": "mm",
+      "part": "D04-04"
+    },
+    {
+      "source": "D04",
+      "sample": "R05",
+      "context": "原始",
+      "length": "20.01",
+      "unit": "mm",
+      "part": "D04-04"
+    },
+    {
+      "source": "D04",
+      "sample": "R06",
+      "context": "原始",
+      "length": "20.06",
+      "unit": "mm",
+      "part": "D04-04"
+    },
+    {
+      "source": "D08",
+      "sample": "R02",
+      "context": "複量",
+      "length": "20.11",
+      "unit": "mm",
+      "part": "D08-02"
+    },
+    {
+      "source": "D08",
+      "sample": "R02",
+      "context": "原始",
+      "length": "20.10",
+      "unit": "mm",
+      "part": "D08-03"
+    },
+    {
+      "source": "D08",
+      "sample": "R03",
+      "context": "原始",
+      "length": "20.14",
+      "unit": "mm",
+      "part": "D08-04"
+    },
+    {
+      "source": "D08",
+      "sample": "R04",
+      "context": "原始",
+      "length": "20.10",
+      "unit": null,
+      "part": "D08-05"
+    },
+    {
+      "source": "D09",
+      "sample": "R07",
+      "context": "對照",
+      "length": "20.11",
+      "unit": "mm",
+      "part": "D09-04"
+    }
+  ],
+  "citations": {
+    "page": 12,
+    "note": "到 Wiki 搜尋 R04，試著說明兩筆資料為什麼不能直接共用同一個答案。",
+    "before": [
+      "C01",
+      "C02",
+      "C04",
+      "K04"
+    ],
+    "required": "K03",
+    "review": "僅確認條目存在不足以保證語意相符。回顧頁要能直接找到兩筆 R04。",
+    "after": [
+      "C01",
+      "C02",
+      "C04",
+      "K03"
+    ]
+  },
+  "negative": [
+    {
+      "item": "只提供四篇",
+      "reason": "來源不足五篇"
+    },
+    {
+      "item": "將複量另複製為同來源原始值",
+      "reason": "匯入停止，來源、編號與情境相同，但量測不同"
+    },
+    {
+      "item": "引用不存在的段落",
+      "reason": "來源段落不存在"
+    },
+    {
+      "item": "移除第六頁引用",
+      "reason": "P6 引用不符"
+    },
+    {
+      "item": "輸入錯誤差值",
+      "reason": "P9 數字或編號無依據 0.40"
+    },
+    {
+      "item": "測驗少一道必要待辦",
+      "reason": "R07 答案不符"
+    }
+  ],
+  "source_count": 6,
+  "parts": 27,
+  "entries": 8,
+  "slides": 12,
+  "links": 28,
+  "draft_sha": "c20c363edfd14ea76c9ecbaa5020de7f86aa5c6a5e3511d61075a1b6006d78e3",
+  "deck_sha": "667d2b6688038ff2c686af9ffe5623340fbb607debfd7aeb6001bf0af7e6b0e0"
+}
