@@ -1,0 +1,24 @@
+{
+  "id": "E003",
+  "title": "候補名單上的好消息",
+  "scene": "生活",
+  "context": "朋友原本沒抽到週末球賽的票，今天收到候補通知。",
+  "event": "收到球賽候補成功通知",
+  "text": "居然輪到我了！我好開心，想先跟你分享這個好消息，聽我說完。",
+  "candidates": [
+    {
+      "emotion": "喜悅",
+      "source": "自述",
+      "quote": "我好開心"
+    },
+    {
+      "emotion": "驚訝",
+      "source": "模型推測",
+      "quote": "居然輪到我了"
+    }
+  ],
+  "preference": "listen",
+  "preferenceQuote": "聽我說完",
+  "prompt": "你最想跟我分享的是哪一段？",
+  "nextStep": "先確認票券的付款期限，避免錯過。"
+}

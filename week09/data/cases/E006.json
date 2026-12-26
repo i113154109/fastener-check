@@ -1,0 +1,13 @@
+{
+  "id": "E006",
+  "title": "算了，先這樣",
+  "scene": "生活",
+  "context": "朋友談到週末的安排，只留下這句話。沒有前因，也沒有後續訊息。",
+  "event": "對話暫停",
+  "text": "算了，先這樣。",
+  "candidates": [],
+  "preference": "space",
+  "preferenceQuote": "先這樣",
+  "prompt": "",
+  "nextStep": "等對方主動補充。"
+}
