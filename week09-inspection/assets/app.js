@@ -90,5 +90,11 @@ function detail(){
  $('copied').textContent=ok?'已複製':'已選取文字，請手動複製'};
 }
 if(current)detail();else index();
+// 線上版開啟 GitHub 預覽，離線版保留相對路徑。
+if(location.hostname.endsWith('.github.io')){
+ const docs='https://github.com/i113154109/fastener-check/blob/main/week09-inspection/';
+ for(const link of document.querySelectorAll('a[href$=".md"], a[href$=".json"]')){
+  link.href=docs+link.getAttribute('href').slice(base.length);
+ }
+}
 if(location.hash==='#catalog'||location.hash==='#rules')requestAnimationFrame(()=>$(location.hash.slice(1))?.scrollIntoView());
-
