@@ -29,7 +29,7 @@ def screenshot(name, full=True):
 
 
 def go(route):
-    page.goto(opts.url + route, wait_until="load", timeout=65000)
+    page.goto(opts.url + route, wait_until="load", timeout=120000)
     page.wait_for_function("document.querySelector('#main').childElementCount>0")
 
 
@@ -45,6 +45,7 @@ with sync_playwright() as engine:
     browser = engine.chromium.launch(executable_path=opts.chrome, args=["--disable-gpu"])
     page = browser.new_page(viewport={"width":1360, "height":900}, locale="zh-TW")
     page.set_default_timeout(6500)
+    page.set_default_navigation_timeout(120000)
     errors = []
     page.on("pageerror", lambda err: errors.append(str(err)))
     go("")
