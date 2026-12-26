@@ -116,5 +116,18 @@ window.CASES = [
     "scene": "生活",
     "text": "算了，先這樣。",
     "title": "算了，先這樣"
+  },
+  {
+    "candidates": [],
+    "context": "下課後，組員問起老師看過報告大綱後說了什麼。",
+    "event": "老師看完報告大綱後說明天再談",
+    "id": "E007",
+    "nextStep": "先寫下一個明天想問老師的問題。",
+    "preference": "unknown",
+    "preferenceQuote": "",
+    "prompt": "這件事你想怎麼聊？",
+    "scene": "學習",
+    "text": "老師看完後說明天再談。",
+    "title": "老師說明天再談報告大綱"
   }
 ];
